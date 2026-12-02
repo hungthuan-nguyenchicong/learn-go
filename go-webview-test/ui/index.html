@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Go + WebView Test</title>
+    <style>
+        body {
+            font-family: Segoe UI, Arial, sans-serif;
+            margin: 24px;
+            background: #14171d;
+            color: #f1f5f9;
+        }
+
+        .card {
+            max-width: 520px;
+            padding: 20px;
+            border-radius: 10px;
+            background: #1e2430;
+            border: 1px solid #2f384a;
+        }
+
+        input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px 12px;
+            margin: 10px 0 14px;
+            border-radius: 6px;
+            border: 1px solid #3c475e;
+            background: #11151c;
+            color: #fff;
+        }
+
+        button {
+            padding: 10px 16px;
+            border: 0;
+            border-radius: 6px;
+            background: #2563eb;
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        #output {
+            margin-top: 16px;
+            padding: 12px;
+            border-radius: 6px;
+            background: #11151c;
+            color: #93c5fd;
+            min-height: 24px;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <h2>Go + WebView2 Test</h2>
+        <p>Nhập tên để gọi hàm Go từ JavaScript:</p>
+        <p>test host</p>
+        <input id="nameInput" type="text" placeholder="Ví dụ: Công" value="Công" />
+        <button id="btnGreet">Gọi hàm Go</button>
+        <div id="output">Đang chờ...</div>
+    </div>
+
+    <script>
+        const inputEl = document.getElementById("nameInput");
+        const btnEl = document.getElementById("btnGreet");
+        const outEl = document.getElementById("output");
+
+        btnEl.addEventListener("click", async () => {
+            if (typeof window.greetFromGo !== "function") {
+                outEl.textContent = "Chưa bind được hàm greetFromGo từ Go.";
+                return;
+            }
+            outEl.textContent = "Đang gọi Go...";
+            const res = await window.greetFromGo(inputEl.value);
+            outEl.textContent = res;
+        });
+    </script>
+</body>
+
+</html>

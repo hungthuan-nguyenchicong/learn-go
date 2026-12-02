@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Go + Vite Bridge Test</title>
+</head>
+
+<body style="font-family: Segoe UI, sans-serif; background: #12151c; color: #e5e7eb; padding: 24px;">
+    <div style="max-width: 560px; background: #1b202c; padding: 20px; border-radius: 10px; border: 1px solid #2d3548;">
+        <h2 style="margin-top: 0;">Test Bridge: Vite JS &harr; Go hrr</h2>
+
+        <label for="txtInput" style="display: block; margin-bottom: 6px;">Giá trị gửi sang Go:</label>
+        <input id="txtInput" type="text" value="Công"
+            style="width: 100%; box-sizing: border-box; padding: 9px 12px; border-radius: 6px; border: 1px solid #3c465e; background: #10131a; color: #fff; margin-bottom: 12px;" />
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button id="btnHello"
+                style="padding: 9px 14px; border: 0; border-radius: 6px; background: #2563eb; color: #fff; cursor: pointer;">
+                Gọi helloBridge()
+            </button>
+            <button id="btnTask"
+                style="padding: 9px 14px; border: 0; border-radius: 6px; background: #059669; color: #fff; cursor: pointer;">
+                Gọi runTaskTest()
+            </button>
+            <button id="btnClear"
+                style="padding: 9px 14px; border: 0; border-radius: 6px; background: #374151; color: #fff; cursor: pointer;">
+                Xóa log
+            </button>
+        </div>
+
+        <pre id="logBox"
+            style="margin-top: 16px; padding: 12px; border-radius: 6px; background: #0d1016; color: #93c5fd; min-height: 110px; white-space: pre-wrap;">Sẵn sàng test bridge...</pre>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
